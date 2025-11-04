@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>サクラサイト商法 教育デモ — プレゼン</title>
+  <style>
+    :root{--bg:#0f1722; --card:#0b1220; --accent:#f97316; --muted:#94a3b8; --danger:#ef4444}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,\"Hiragino Kaku Gothic ProN\",\"メイリオ\",Meiryo, Arial;background:linear-gradient(180deg,#071024 0%,#0a1630 100%);color:#e6eef8}
+    .deck{height:100vh;display:flex;align-items:center;justify-content:center}
+    .slide{width:1000px;max-width:calc(100vw - 40px);height:640px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.06));border-radius:14px;box-shadow:0 20px 40px rgba(2,6,23,0.7);padding:28px;box-sizing:border-box;position:relative}
+    header{display:flex;justify-content:space-between;align-items:center}
+    header h1{margin:0;font-size:24px}
+    header .meta{color:var(--muted);font-size:13px}
+    .content{display:flex;gap:24px;margin-top:18px}
+    /* スマホモック */
+    .phone{width:360px;height:760px;border-radius:36px;background:#fff;box-shadow:0 10px 30px rgba(2,6,23,0.6);position:relative;overflow:hidden;border:10px solid #0b1220}
+    .phone .notch{height:28px;background:linear-gradient(90deg,#111827,#0b1220);display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:12px}
+    .phone .screen{padding:18px;background:linear-gradient(180deg,#fff,#f8fafc);height:calc(100% - 28px);box-sizing:border-box}
+    .watermark{position:absolute;left:8px;top:8px;background:rgba(239,68,68,0.12);color:var(--danger);padding:4px 8px;border-radius:6px;font-weight:700;font-size:12px}
+    .demo-title{font-weight:700;margin:6px 0}
+    .alert{background:#fff5f5;border-left:4px solid var(--danger);padding:10px;border-radius:6px;margin:8px 0;color:#7f1d1d}
+    form.card{background:#f3f4f6;padding:12px;border-radius:8px}
+    .field{display:flex;flex-direction:column;margin-bottom:10px}
+    .field label{font-size:13px;color:#374151;margin-bottom:6px}
+    .fake-input{background:#e6eef8;border-radius:6px;padding:10px;font-family:monospace;color:#475569}
+    .fake-input.small{width:120px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:8px;background:linear-gradient(180deg,var(--accent),#ea580c);color:#fff;font-weight:700;border:none;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+    /* 右側ノート */
+    .notes{flex:1;color:#cfe3ff}
+    .notes h2{margin-top:0}
+    .check{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:8px}
+    footer.controls{position:absolute;bottom:18px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:center}
+    .page{color:var(--muted)}
+    .keyboard-help{color:var(--muted);font-size:13px}
+    /* small screens */
+    @media(max-width:800px){
+      .slide{height:auto;padding:18px}
+      .content{flex-direction:column}
+      .phone{width:300px;height:620px}
+    }
+    /* presenter notes drawer */
+    .notes pre{white-space:pre-wrap;font-family:inherit;font-size:14px}
+    .danger-tag{background:rgba(239,68,68,0.12);padding:6px;border-radius:6px;color:var(--danger);font-weight:700;display:inline-block}
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+    <!-- slides rendered by JS -->
+    <div class="slide" id="slideContainer">
+      <!-- slide content injected -->
+    </div>
+  </div>
+
+  <footer class="controls">
+    <div>
+      <button class="btn" id="prevBtn">◀ 前</button>
+      <button class="btn" id="nextBtn">次 ▶</button>
+      <span class="page" id="pageDisplay">1 / 4</span>
+    </div>
+    <div class="keyboard-help">← → で切替 • N でノート表示</div>
+  </footer>
+
+  <script>
+    const slides = [
+      {
+        title: 'サクラサイト商法 — 教育デモ',
+        html: `
+        <header>
+          <h1>サクラサイト商法 — 教育デモ</h1>
+          <div class="meta">DEMO（教育目的） — 実データ禁止</div>
+        </header>
+        <div class="content">
+          <div style="flex:0 0 380px">
+            <div class="phone" role="img" aria-label="スマートフォンモック">
+              <div class="watermark">DEMO</div>
+              <div class="notch">注意：教育用モック</div>
+              <div class="screen">
+                <div class="demo-title">おめでとうございます！ 当選しました</div>
+                <div class="muted">限定当選！ 商品を受け取るには支払いが必要です（DEMO）</div>
+
+                <div class="alert" style="margin-top:12px">この画面は詐欺の教育用デモです。実際の情報を入力しないでください。</div>
+
+                <form class="card" onsubmit="return false" aria-hidden="true">
+                  <div class="field">
+                    <label>カード番号</label>
+                    <div class="fake-input">XXXX - XXXX - XXXX - XXXX</div>
+                  </div>
+                  <div class="field" style="display:flex;gap:8px">
+                    <div style="flex:1">
+                      <label>有効期限</label>
+                      <div class="fake-input small">MM/YY</div>
+                    </div>
+                    <div style="width:120px">
+                      <label>セキュリティコード</label>
+                      <div class="fake-input small">XXX</div>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label>振込先（表示はダミー）</label>
+                    <div class="fake-input">銀行：XXXX銀行 / 口座番号：****</div>
+                  </div>
+
+                  <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px">
+                    <button class="btn" onclick="showModal()">振込（デモ）</button>
+                    <div class="muted">※ボタンは実行されません</div>
+                  </div>
+                </form>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="notes">
+            <h2>プレゼン用メモ</h2>
+            <div class="check">
+              <p class="muted">このスライドは実例モックです。以下の点を説明してください：</p>
+              <ul>
+                <li>"急かす文言"（例：「今すぐ」）が使われていること</li>
+                <li>支払手段が限定的（現金やプリペイド）である点</li>
+                <li>問い合わせ先が不明瞭・偽装されている可能性</li>
+              </ul>
+              <p><span class="danger-tag">重要</span>：被害にあったら最寄りの警察・消費者センターへ相談することを強調</p>
+            </div>
+          </div>
+        </div>
+        `
+      },
+      {
+        title: 'サクラサイト商法の手口',
+        html: `
+        <header>
+          <h1>手口の流れ</h1>
+          <div class="meta">誘導 → 信頼構築 → 支払い要求 → 回収</div>
+        </header>
+        <div style="margin-top:18px">
+          <div style="display:flex;gap:18px;align-items:flex-start">
+            <div style="flex:1;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:8px">
+              <h3>よくある演出</h3>
+              <ul>
+                <li>当選報告や限定オファーで興味を引く</li>
+                <li>"今だけ"と急かす文言</li>
+                <li>支払い方法をプリペイドや振込に限定</li>
+              </ul>
+            </div>
+            <div style="width:320px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:8px">
+              <h3>デモ注意点</h3>
+              <p class="muted">画面は教育用に簡略化。実際の詐欺画面はより巧妙です。</p>
+            </div>
+          </div>
+        </div>
+        `
+      },
+      {
+        title: '見分け方チェックリスト',
+        html: `
+        <header>
+          <h1>見分け方チェックリスト</h1>
+          <div class="meta">被害を防ぐための短い確認事項</div>
+        </header>
+        <div style="margin-top:18px">
+          <ol>
+            <li>個人情報やカード情報を急いで要求するか？</li>
+            <li>支払方法が銀行振込やプリペイドのみか？</li>
+            <li>問い合わせ先や会社情報が確認できるか？</li>
+            <li>URLが不自然で長くないか（サブドメインの不自然さ）</li>
+            <li>公式SNSや公式サイトで案内が出ているか？</li>
+          </ol>
+        </div>
+        `
+      },
+      {
+        title: '対応と相談窓口',
+        html: `
+        <header>
+          <h1>被害にあったら</h1>
+          <div class="meta">相談先の例（日本）</div>
+        </header>
+        <div style="margin-top:18px">
+          <div style="display:flex;gap:18px">
+            <div style="flex:1;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:8px">
+              <h3>すぐにできること</h3>
+              <ul>
+                <li>カード会社に連絡して利用停止を依頼</li>
+                <li>最寄りの警察署に被害相談</li>
+                <li>消費者ホットラインに相談</li>
+              </ul>
+            </div>
+            <div style="width:320px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:8px">
+              <h3>発表者向け注意</h3>
+              <p class="muted">被害相談先の電話番号やリンクは、最新の公式情報をスライドに追記してください。</p>
+            </div>
+          </div>
+        </div>
+        `
+      }
+    ];
+
+    let idx = 0;
+    const container = document.getElementById('slideContainer');
+    const pageDisplay = document.getElementById('pageDisplay');
+
+    function render(i){
+      const s = slides[i];
+      container.innerHTML = s.html;
+      pageDisplay.textContent = (i+1) + ' / ' + slides.length;
+      document.title = s.title + ' — 教育デモ';
+    }
+
+    render(idx);
+
+    document.getElementById('nextBtn').addEventListener('click', ()=>{ idx = Math.min(slides.length-1, idx+1); render(idx); });
+    document.getElementById('prevBtn').addEventListener('click', ()=>{ idx = Math.max(0, idx-1); render(idx); });
+
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowRight') { idx = Math.min(slides.length-1, idx+1); render(idx); }
+      if(e.key === 'ArrowLeft') { idx = Math.max(0, idx-1); render(idx); }
+      if(e.key.toLowerCase() === 'n') { toggleNotes(); }
+    });
+
+    function toggleNotes(){
+      // 簡易的にノート表示をハイライト
+      const notes = document.querySelector('.notes');
+      if(!notes) return;
+      notes.style.display = (notes.style.display === 'none') ? 'block' : 'none';
+    }
+
+    // モーダルのような警告
+    function showModal(){
+      const modal = document.createElement('div');
+      modal.style.position='fixed';modal.style.left=0;modal.style.top=0;modal.style.width='100%';modal.style.height='100%';modal.style.display='flex';modal.style.alignItems='center';modal.style.justifyContent='center';modal.style.background='rgba(2,6,23,0.6)';
+      modal.innerHTML=`<div style="background:#fff;padding:22px;border-radius:10px;max-width:460px;color:#071024">
+        <h3 style="margin-top:0">注意 — デモ画面です</h3>
+        <p>これは教育・啓発目的のデモです。実際のカード番号や口座番号を入力しないでください。被害にあった場合は警察・消費者センターに相談してください。</p>
+        <div style="text-align:right;margin-top:12px"><button id="closeModal" style="padding:8px 12px;border-radius:8px;background:#111827;color:#fff;border:none;">閉じる</button></div>
+      </div>`;
+      document.body.appendChild(modal);
+      document.getElementById('closeModal').addEventListener('click', ()=>{ modal.remove(); });
+    }
+
+    // 初期でノートを表示しておく
+    setTimeout(()=>{ const notes = document.querySelector('.notes'); if(notes) notes.style.display='block'; },100);
+  </script>
+</body>
+</html>
